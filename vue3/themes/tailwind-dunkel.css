@@ -1,0 +1,78 @@
+/*
+ * Dunkler Modus für das Theme Tailwind (v4), freiwillig: nach `tailwind.css` einbinden, wenn der Seitengrund im
+ * dunklen Modus dunkel ist (gerechnet für Navy #073259). Es gilt die Variante `dark` der App.
+ * Flächen, die hell bleiben, behalten ihre Farben: .kit-card, .kit-dialog__content, .kit-accordion__item,
+ * .bg-white ohne dark:bg-… und alles unter data-kit-hell.
+ */
+@reference "tailwindcss";
+
+:root {
+  --kit-dunkel-text: #ffffff;
+  --kit-dunkel-nebentext: var(--ith-mist);
+  --kit-dunkel-fehler: #fca5a5;
+  --kit-dunkel-grund: var(--ith-navy);
+  /* Knöpfe: Cyan ist der Akzent auf Navy (Hilbert-Blau und Sky bleiben unter 3:1), Weiß auf Cyan reicht nicht. */
+  --kit-dunkel-knopf: var(--ith-cyan);
+  --kit-dunkel-knopf-hover: var(--ith-mist);
+  --kit-dunkel-knopf-aktiv: #ffffff;
+  --kit-dunkel-knopf-text: #04213b;
+  --kit-dunkel-gefahr: #fca5a5;
+  --kit-dunkel-gefahr-hover: #fecaca;
+}
+
+@layer components {
+  @variant dark {
+    :is(.kit-label, [class^="kit-"][class*="__label"], .kit-breadcrumb__list > li:last-child, .kit-tabs__tab.is-active, .kit-tabs__tab:hover):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      color: var(--kit-dunkel-text);
+    }
+
+    :is(.kit-breadcrumb, .kit-breadcrumb__list > li + li, .kit-tabs__tab:not(.is-active, :hover), .kit-input-password__toggle):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      color: var(--kit-dunkel-nebentext);
+    }
+
+    .kit-breadcrumb__list > li + li:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *))::before {
+      color: var(--kit-dunkel-nebentext);
+    }
+
+    .kit-tabs__tab.is-active:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      border-color: var(--kit-dunkel-knopf);
+    }
+
+    [class^="kit-"][class*="__error"]:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      color: var(--kit-dunkel-fehler);
+    }
+
+    :is(.kit-dialog__trigger, .kit-button:not([data-variant="secondary"], [data-variant="back"], [data-variant="edit"], [data-variant="cancel"], [data-variant="show"], [data-variant="delete"])):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      background-color: var(--kit-dunkel-knopf);
+      color: var(--kit-dunkel-knopf-text);
+
+      &:hover {
+        background-color: var(--kit-dunkel-knopf-hover);
+        filter: none;
+      }
+
+      &:active {
+        background-color: var(--kit-dunkel-knopf-aktiv);
+      }
+    }
+
+    .kit-button[data-variant="delete"]:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      background-color: var(--kit-dunkel-gefahr);
+      color: var(--kit-dunkel-knopf-text);
+
+      &:hover {
+        background-color: var(--kit-dunkel-gefahr-hover);
+        filter: none;
+      }
+
+      &:active {
+        background-color: var(--kit-dunkel-knopf-aktiv);
+      }
+    }
+
+    :is(.kit-button, .kit-dialog__trigger):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      --tw-ring-color: var(--kit-dunkel-text);
+      --tw-ring-offset-color: var(--kit-dunkel-grund);
+    }
+  }
+}
