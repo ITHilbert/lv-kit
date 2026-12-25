@@ -468,7 +468,7 @@ Das Theme `bootstrap5.scss` setzt Bootstrap 5 mit seinen CSS-Variablen an `:root
 @import '../../vendor/ithilbert/laravel-kit/vue3/themes/tailwind-dunkel.css';
 ```
 
-Beschriftungen, Fehlermeldungen, Breadcrumb, Reiter und Hauptknöpfe sind dann auf Navy (`#073259`) lesbar (Text mindestens 4,5:1). Es gilt die Variante `dark` der App (`prefers-color-scheme` oder ein eigenes `@custom-variant dark`). In `.kit-card`, `.kit-dialog__content`, `.kit-accordion__item`, `.bg-white` ohne `dark:bg-…` und unter `data-kit-hell` bleiben die hellen Farben. Auf anderem Grund lassen sich die Variablen `--kit-dunkel-*` überschreiben. Apps ohne dunklen Seitengrund binden die Datei nicht ein.
+Beschriftungen, Fehlermeldungen, Breadcrumb, Reiter und Hauptknöpfe sind dann auf Navy (`#073259`) lesbar (Text mindestens 4,5:1). Der Fokusring an Knöpfen, Dialog-Auslösern und Reitern ist dort weiß. Es gilt die Variante `dark` der App (`prefers-color-scheme` oder ein eigenes `@custom-variant dark`). In `.kit-card`, `.kit-dialog__content`, `.kit-accordion__item`, `.bg-white` ohne `dark:bg-…` und unter `data-kit-hell` bleiben die hellen Farben. Auf anderem Grund lassen sich die Variablen `--kit-dunkel-*` überschreiben. Apps ohne dunklen Seitengrund binden die Datei nicht ein.
 
 ### Npm-Abhängigkeiten des Vue-3-Kerns
 

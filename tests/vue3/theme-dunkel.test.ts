@@ -66,4 +66,17 @@ describe('Theme Tailwind, dunkler Modus', () => {
     expect(css).toContain(':where(.dark, .dark *)')
     expect(css).not.toContain('prefers-color-scheme')
   })
+
+  // tailwind.css setzt die Ringfarbe mit :focus-visible; ohne diese Pseudoklasse verliert die dunkle Regel (#5309).
+  test('AK6 die Ringfarbe gilt mit :focus-visible und hebt sich von Navy ab', () => {
+    const quelle = readFileSync(resolve(themen, 'tailwind-dunkel.css'), 'utf8')
+    const regeln = [...quelle.matchAll(/([^{}]+)\{[^{}]*--tw-ring-color: var\((--[a-z-]+)\)/g)]
+    expect(regeln).toHaveLength(1)
+    const [, selektor, variable] = regeln[0]
+    expect(selektor).toContain(':focus-visible')
+    for (const klasse of ['.kit-button', '.kit-dialog__trigger', '.kit-tabs__tab', '.kit-card *', '[data-kit-hell] *']) {
+      expect(selektor).toContain(klasse)
+    }
+    expect(kontrast(farbe(variable), NAVY)).toBeGreaterThanOrEqual(3)
+  })
 })
