@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.1 – 2026-12-25
+### Vue-3-Kern
+- Behoben: `vue3/themes/tailwind-dunkel.css` zeigt den Fokusring an Knöpfen, Dialog-Auslösern und Reitern auf Navy jetzt in Weiß; vorher blieb er Blau auf Navy (2,03:1). In hellen Flächen und im hellen Modus ändert sich nichts (#5309).
+
 ## 1.21.0 – 2026-12-25
 ### Vue-3-Kern
 - Neu: `vue3/themes/tailwind-dunkel.css` macht Beschriftungen, Fehlermeldungen, Breadcrumb, Reiter und Hauptknöpfe im dunklen Modus lesbar (vorher 1,18:1 bzw. 1,00:1 auf Navy). Freiwillig nach `tailwind.css` einbinden; ohne die Datei ändert sich nichts (#5223).

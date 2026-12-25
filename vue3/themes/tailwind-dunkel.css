@@ -70,7 +70,8 @@
       }
     }
 
-    :is(.kit-button, .kit-dialog__trigger):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+    /* Mit :focus-visible wie in tailwind.css, sonst gewinnt dort die blaue Ringfarbe. */
+    :is(.kit-button, .kit-dialog__trigger, .kit-tabs__tab):focus-visible:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
       --tw-ring-color: var(--kit-dunkel-text);
       --tw-ring-offset-color: var(--kit-dunkel-grund);
     }
