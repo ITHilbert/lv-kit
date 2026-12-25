@@ -459,6 +459,17 @@ Eine Insel bekommt nur ihre `data-props` (JSON-Objekt); `mountInseln` übergibt 
 
 Das Theme `bootstrap5.scss` setzt Bootstrap 5 mit seinen CSS-Variablen an `:root` voraus (`bootstrap/scss/root`). Nutzt ein Projekt Bootstrap mit eigenem Präfix (z. B. Phoenix mit `--phoenix-*`), kompiliert es das Theme mit seinen eigenen Bootstrap-Sass-Dateien oder bindet `bootstrap/scss/root` ein.
 
+### Dunkler Modus (Tailwind)
+
+`tailwind.css` ist nur für hellen Grund gedacht. Hat die App im dunklen Modus einen dunklen Seitengrund, bindet sie `vue3/themes/tailwind-dunkel.css` direkt danach ein:
+
+```css
+@import '../../vendor/ithilbert/laravel-kit/vue3/themes/tailwind.css';
+@import '../../vendor/ithilbert/laravel-kit/vue3/themes/tailwind-dunkel.css';
+```
+
+Beschriftungen, Fehlermeldungen, Breadcrumb, Reiter und Hauptknöpfe sind dann auf Navy (`#073259`) lesbar (Text mindestens 4,5:1). Es gilt die Variante `dark` der App (`prefers-color-scheme` oder ein eigenes `@custom-variant dark`). In `.kit-card`, `.kit-dialog__content`, `.kit-accordion__item`, `.bg-white` ohne `dark:bg-…` und unter `data-kit-hell` bleiben die hellen Farben. Auf anderem Grund lassen sich die Variablen `--kit-dunkel-*` überschreiben. Apps ohne dunklen Seitengrund binden die Datei nicht ein.
+
 ### Npm-Abhängigkeiten des Vue-3-Kerns
 
 | Paket | Art | Version | Wofür |

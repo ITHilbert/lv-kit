@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.0 – 2026-12-25
+### Vue-3-Kern
+- Neu: `vue3/themes/tailwind-dunkel.css` macht Beschriftungen, Fehlermeldungen, Breadcrumb, Reiter und Hauptknöpfe im dunklen Modus lesbar (vorher 1,18:1 bzw. 1,00:1 auf Navy). Freiwillig nach `tailwind.css` einbinden; ohne die Datei ändert sich nichts (#5223).
+
 ## 1.20.1 – 2026-12-19
 ### Lösch-Button und Lösch-Dialog
 - `kanal` an `<x-kit::button-delete>` und `<x-kit::dialog-delete>` erlaubt nur Buchstaben, Ziffern, `-` und `_`; ein anderer Wert wirft `InvalidArgumentException` (`ITHilbert\LaravelKit\Kit\LoeschKanal`), statt dass der Dialog sein Formular nicht findet. Leerer `kanal` = kein Kanal. Test für den alten Öffnungsweg (`deleteID`) nur ohne Kanal ergänzt (#4354).

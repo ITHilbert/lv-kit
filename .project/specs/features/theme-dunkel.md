@@ -6,7 +6,7 @@ Auf dunklem Seitengrund (Navy `#073259`) sind Feldbeschriftungen und Hauptknöpf
 ## Regeln
 - `vue3/themes/tailwind-dunkel.css` ist freiwillig und wird nach `tailwind.css` eingebunden. `tailwind.css` selbst bleibt ohne Regeln für den dunklen Modus: Apps ohne dunklen Seitengrund hätten sonst weiße Schrift auf Weiß.
 - „Dunkler Modus“ ist die Tailwind-Variante `dark` der App, also `prefers-color-scheme` oder ein eigenes `@custom-variant dark`.
-- In Flächen, die hell bleiben, gelten weiter die Farben von `tailwind.css`: `.kit-card`, `.kit-dialog__content`, `.bg-white` ohne `dark:bg-…` und alles unter `data-kit-hell`.
+- In Flächen, die hell bleiben, gelten weiter die Farben von `tailwind.css`: `.kit-card`, `.kit-dialog__content`, `.kit-accordion__item`, `.bg-white` ohne `dark:bg-…` und alles unter `data-kit-hell`.
 - Hauptknöpfe (alle `.kit-button` außer `secondary`, `back`, `edit`, `cancel`, `show`, `delete`) und `.kit-dialog__trigger`: Fläche Cyan, dunkle Schrift; Hover und gedrückt heller. `delete`: helles Rot, dunkle Schrift.
 
 ## Akzeptanzkriterien
