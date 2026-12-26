@@ -75,5 +75,10 @@
       --tw-ring-color: var(--kit-dunkel-text);
       --tw-ring-offset-color: var(--kit-dunkel-grund);
     }
+
+    /* Felder sind weiß: Cyan statt Weiß, damit sich der Ring auch vom Feld abhebt. Pseudoklassen wie in tailwind.css. */
+    :is([class^="kit-"][class*="__input"]:focus, :is(.kit-combobox__trigger, .kit-input-token__toggle, .kit-input-token__copy):focus-visible):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      --tw-ring-color: var(--kit-dunkel-knopf);
+    }
   }
 }
