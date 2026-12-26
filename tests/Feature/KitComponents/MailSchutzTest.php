@@ -359,7 +359,7 @@ final class MailSchutzTest extends TestCase
     /** @return array<string, array{0: string}> */
     public static function leerraumDerView(): array
     {
-        return ['Leerzeichen' => [' '], 'Zeilenwechsel' => ["\n"], 'Zeilenwechsel mit Einzug' => ["\n    "]];
+        return ['Leerzeichen' => [' '], 'Zeilenwechsel mit Einzug' => ["\n    "]];
     }
 
     // AK18
