@@ -161,6 +161,7 @@ Sichtbare E-Mail-Adressen vor Adress-Sammlern schützen: Der Server schreibt die
 - Props: `adresse` (Pflicht; leer oder ohne `@` = keine Ausgabe), `text` (eigener Linktext; enthält er die Adresse, wird er ignoriert), `betreff` (wird im Browser als `?subject=` angehängt), `fallback-url`. Weitere Attribute (`class`, `id`, `data-*`) landen am Element.
 - Ohne JavaScript: Link „Kontaktformular“ (`laravelkit::mail_schutz.kontaktformular`) auf das erste vorhandene Ziel aus Prop `fallback-url`, Config `laravelkit.mail_schutz.fallback_url`, benannte Route `kontakt`. Gibt es keines, ein `<span>` mit dem Hinweis „E-Mail-Adresse wird mit JavaScript angezeigt“ (`laravelkit::mail_schutz.hinweis`), kein toter Link.
 - Die Komponente gibt nie ein `<script>` aus.
+- Im Fließtext steht das Element ohne Leerraum: `(<x-kit::mail-schutz … />).` ergibt kein Leerzeichen vor `)`. Steht die Komponente am Zeilenende und beginnt die nächste Zeile ohne Einzug mit Text, dort ein Leerzeichen setzen (PHP schluckt den Zeilenwechsel nach jeder Blade-Komponente).
 
 **Skript einbinden** (einmal je Seite, z. B. im Layout vor `</body>`; doppelt eingebunden steht es nur einmal im Quelltext):
 

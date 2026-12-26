@@ -327,4 +327,47 @@ final class MailSchutzTest extends TestCase
         $this->assertStringNotContainsString('müller@beispiel.de', $html);
         $this->assertSame('müller@beispiel.de', html_entity_decode($inhalt, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
+
+    // --- #3274: kein Leerraum um das Element im Fließtext ---
+
+    /** @return array<string, array{0: string}> */
+    public static function fliesstextVarianten(): array
+    {
+        return [
+            'link ohne Fallback' => [''],
+            'link mit Fallback' => ['fallback-url="/kontakt"'],
+            'sichtbar' => ['modus="sichtbar"'],
+        ];
+    }
+
+    // AK18
+    #[DataProvider('fliesstextVarianten')]
+    public function test_kein_leerraum_zwischen_element_und_satzzeichen(string $attribute): void
+    {
+        $html = Blade::render('per E-Mail (<x-kit::mail-schutz adresse="info@example.org" '.$attribute.' />).');
+
+        $this->assertMatchesRegularExpression('~^per E-Mail \(<(span|a)\b[^>]*\bdata-kit-mail="[^"]*"[^>]*>.*</\1>\)\.$~sD', $html);
+    }
+
+    // AK18
+    #[DataProvider('ungueltigeAdressen')]
+    public function test_ungueltige_adresse_gibt_auch_keinen_leerraum_aus(string $attribut): void
+    {
+        $this->assertSame('()', Blade::render('(<x-kit::mail-schutz '.$attribut.' />)'));
+    }
+
+    /** @return array<string, array{0: string}> */
+    public static function leerraumDerView(): array
+    {
+        return ['Leerzeichen' => [' '], 'Zeilenwechsel mit Einzug' => ["\n    "]];
+    }
+
+    // AK18
+    #[DataProvider('leerraumDerView')]
+    public function test_leerraum_der_view_trennt_weiter_vom_naechsten_wort(string $leerraum): void
+    {
+        $html = Blade::render('<x-kit::mail-schutz adresse="info@example.org" />'.$leerraum.'oder anrufen');
+
+        $this->assertMatchesRegularExpression('~</(span|a)>\s+oder anrufen$~D', $html);
+    }
 }

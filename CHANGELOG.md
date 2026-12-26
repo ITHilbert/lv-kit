@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.2 – 2026-12-26
+### E-Mail-Schutz
+- Behoben: `<x-kit::mail-schutz>` gibt nach dem Element keinen Zeilenumbruch mehr aus. Im Fließtext stand dadurch ein Leerzeichen vor dem Satzzeichen, z. B. „(Kontaktformular )“. Beginnt die nächste Zeile der View ohne Einzug mit Text, dort ein Leerzeichen setzen: PHP schluckt den Zeilenwechsel nach jeder Blade-Komponente (#3274).
+
 ## 1.21.1 – 2026-12-25
 ### Vue-3-Kern
 - Behoben: `vue3/themes/tailwind-dunkel.css` zeigt den Fokusring an Knöpfen, Dialog-Auslösern und Reitern auf Navy jetzt in Weiß; vorher blieb er Blau auf Navy (2,03:1). In hellen Flächen und im hellen Modus ändert sich nichts (#5309).
