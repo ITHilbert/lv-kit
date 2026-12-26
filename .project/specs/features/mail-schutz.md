@@ -50,4 +50,7 @@ Arbeitsdateien: [`.project/auftraege/mail-schutz-3229/`](../../auftraege/mail-sc
 - **AK16 (fertiges HTML):** `MailSchutz::html($html, 'sichtbar')` ersetzt mailto-Links und freie Adressen wie AK8, aber mit der Ausgabe nach AK12; ein mailto-Link mit anderem Linktext zeigt danach die Adresse (Linktext entfällt, Attribute wie `class` bleiben). `MailSchutz::html($html)` ohne zweites Argument verhält sich wie bisher (AK8). Danach enthält der Rohtext weder eine der Adressen im Klartext noch `mailto:`.
 - **AK17 (Doku):** README-Abschnitt „E-Mail-Schutz“ um den Modus `sichtbar` ergänzt (wann: Impressum, Datenschutz; Rechtsgrund kurz; Teilschutz), CHANGELOG 1.18.0.
 
+### Fließtext (#3274)
+- **AK18 (kein Leerraum um das Element):** Gegeben `(<x-kit::mail-schutz adresse="info@example.org" />).`, wenn gerendert, dann steht zwischen `(` und dem Element und zwischen dem Element und `).` kein Leerzeichen und kein Zeilenumbruch; das gilt für die Modi `link` und `sichtbar`, mit und ohne Fallback-Ziel. Eine leere oder ungültige Adresse gibt die leere Zeichenkette aus. Ein Zeilenwechsel oder Leerzeichen, das die aufrufende View nach der Komponente schreibt, trennt weiterhin vom nächsten Wort.
+
 ## Offene Punkte
