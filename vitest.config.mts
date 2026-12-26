@@ -6,5 +6,7 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     include: ['tests/vue3/**/*.test.ts'],
+    // Dart Sass braucht für Bootstrap allein rund 4 s, unter Last mehr als die 5 s Standard.
+    testTimeout: 30_000,
   },
 })
