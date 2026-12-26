@@ -67,15 +67,35 @@ describe('Theme Tailwind, dunkler Modus', () => {
     expect(css).not.toContain('prefers-color-scheme')
   })
 
+  // Regeln der dunklen Datei, die die Ringfarbe setzen und die Klasse im Selektor nennen.
+  function ringRegeln(klasse: string): { selektor: string; variable: string }[] {
+    const quelle = readFileSync(resolve(themen, 'tailwind-dunkel.css'), 'utf8')
+    return [...quelle.matchAll(/([^{}]+)\{[^{}]*--tw-ring-color: var\((--[a-z-]+)\)/g)]
+      .map(([, selektor, variable]) => ({ selektor, variable }))
+      .filter(({ selektor }) => selektor.includes(klasse))
+  }
+
   // tailwind.css setzt die Ringfarbe mit :focus-visible; ohne diese Pseudoklasse verliert die dunkle Regel (#5309).
   test('AK6 die Ringfarbe gilt mit :focus-visible und hebt sich von Navy ab', () => {
-    const quelle = readFileSync(resolve(themen, 'tailwind-dunkel.css'), 'utf8')
-    const regeln = [...quelle.matchAll(/([^{}]+)\{[^{}]*--tw-ring-color: var\((--[a-z-]+)\)/g)]
+    const regeln = ringRegeln('.kit-button')
     expect(regeln).toHaveLength(1)
-    const [, selektor, variable] = regeln[0]
+    const [{ selektor, variable }] = regeln
     expect(selektor).toContain(':focus-visible')
     for (const klasse of ['.kit-button', '.kit-dialog__trigger', '.kit-tabs__tab', '.kit-card *', '[data-kit-hell] *']) {
       expect(selektor).toContain(klasse)
+    }
+    expect(kontrast(farbe(variable), NAVY)).toBeGreaterThanOrEqual(3)
+  })
+
+  // Felder zeigen den Ring in tailwind.css mit :focus, die Knöpfe am Feld mit :focus-visible (#5411).
+  test('AK7 der Fokusring der Eingabefelder hebt sich von Navy ab, helle Flächen sind ausgenommen', () => {
+    const regeln = ringRegeln('[class*="__input"]')
+    expect(regeln).toHaveLength(1)
+    const [{ selektor, variable }] = regeln
+    expect(selektor).toContain('[class^="kit-"][class*="__input"]:focus,')
+    expect(selektor).toContain(':is(.kit-combobox__trigger, .kit-input-token__toggle, .kit-input-token__copy):focus-visible')
+    for (const flaeche of ['.kit-card *', '.kit-dialog__content *', '.kit-accordion__item *', '.bg-white:not([class*="dark:bg-"]) *', '[data-kit-hell] *']) {
+      expect(selektor).toContain(flaeche)
     }
     expect(kontrast(farbe(variable), NAVY)).toBeGreaterThanOrEqual(3)
   })
