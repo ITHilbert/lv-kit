@@ -16,3 +16,4 @@ Auf dunklem Seitengrund (Navy `#073259`) sind Feldbeschriftungen und Hauptknöpf
 - **AK4** Gegeben nur `tailwind.css` oder der helle Modus, dann ändert sich nichts.
 - **AK5** Gegeben ein eigenes `@custom-variant dark` der App, dann richten sich die Regeln danach.
 - **AK6** Gegeben dunkler Modus auf Navy, wenn ein `.kit-button`, `.kit-dialog__trigger` oder `.kit-tabs__tab` mit der Tab-Taste erreicht wird, dann hat sein Fokusring mindestens 3:1 zum Seitengrund. In hell bleibenden Flächen und im hellen Modus bleibt der Ring unverändert (#5309).
+- **AK7** Gegeben dunkler Modus auf Navy, wenn ein Eingabefeld (`.kit-…__input`) den Fokus hat oder ein Knopf am Feld (`.kit-combobox__trigger`, `.kit-input-token__toggle`, `.kit-input-token__copy`) mit der Tab-Taste erreicht wird, dann hat der Fokusring mindestens 3:1 zum Seitengrund. In hell bleibenden Flächen und im hellen Modus bleibt der Ring unverändert (#5411).
