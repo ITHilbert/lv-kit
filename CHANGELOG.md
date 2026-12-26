@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.3 – 2026-12-26
+### Vue-3-Kern
+- Behoben: `vue3/themes/tailwind-dunkel.css` zeigt den Fokusring an Eingabefeldern und an den Knöpfen am Feld (Combobox, Token-Eingabe) auf Navy jetzt in Cyan; vorher war er kaum zu erkennen (1,22:1). In hellen Flächen und im hellen Modus ändert sich nichts (#5411).
+
 ## 1.21.2 – 2026-12-26
 ### E-Mail-Schutz
 - Behoben: `<x-kit::mail-schutz>` gibt nach dem Element keinen Zeilenumbruch mehr aus. Im Fließtext stand dadurch ein Leerzeichen vor dem Satzzeichen, z. B. „(Kontaktformular )“. Beginnt die nächste Zeile der View ohne Einzug mit Text, dort ein Leerzeichen setzen: PHP schluckt den Zeilenwechsel nach jeder Blade-Komponente (#3274).
