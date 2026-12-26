@@ -23,7 +23,7 @@ describe('Theme-Dateien übersetzen', () => {
       logger: sass.Logger.silent,
     })
     expect(ergebnis.css).toContain('.kit-dialog__trigger')
-  })
+  }, 30_000) // Dart Sass braucht allein rund 4 s, unter Last mehr als die 5 s Standard
 
   // AK16
   test('tailwind.css übersetzt mit Tailwind 4', async () => {
