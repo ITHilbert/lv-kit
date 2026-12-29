@@ -1278,3 +1278,81 @@
     display: none;
   }
 }
+
+// Diagramm: Farbreihen und Töne liest kit-chart zur Laufzeit; nur Hex-Werte oder Verweise darauf (kein color-mix).
+.kit-chart {
+  --kit-chart-1: var(--ith-blue);
+  --kit-chart-2: var(--ith-warning);
+  --kit-chart-3: var(--ith-cyan);
+  --kit-chart-4: var(--ith-success);
+  --kit-chart-5: var(--ith-navy);
+  --kit-chart-6: var(--ith-danger);
+  --kit-chart-text: var(--ith-text);
+  --kit-chart-achse: var(--ith-text-muted);
+  --kit-chart-raster: var(--ith-border);
+  --kit-chart-flaeche: #ffffff;
+}
+
+.kit-chart__titel {
+  margin-bottom: 0.5rem;
+  font-weight: $font-weight-bold;
+  color: var(--kit-chart-text);
+}
+
+.kit-chart__flaeche {
+  width: 100%;
+}
+
+.kit-chart__laden,
+.kit-chart__leer,
+.kit-chart__fehler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacer;
+  color: var(--kit-chart-achse);
+  text-align: center;
+  border: $border-width dashed var(--kit-chart-raster);
+  border-radius: var(--ith-radius);
+}
+
+.kit-chart__fehler {
+  color: var(--ith-danger);
+}
+
+.kit-chart__daten {
+  margin-top: 0.5rem;
+  font-size: $font-size-sm;
+  color: var(--kit-chart-text);
+}
+
+.kit-chart__daten-knopf {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.kit-chart__tabelle {
+  margin-top: 0.5rem;
+
+  table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 0.25rem 0.5rem;
+    font-weight: $font-weight-normal;
+    text-align: right;
+    border-bottom: $border-width solid var(--kit-chart-raster);
+  }
+
+  th:first-child {
+    text-align: left;
+  }
+
+  thead th {
+    font-weight: $font-weight-bold;
+  }
+}
