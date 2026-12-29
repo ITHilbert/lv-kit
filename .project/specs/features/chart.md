@@ -37,7 +37,7 @@ Eine Diagramm-Komponente für alle Apps: Linie, Balken, Kreis auf Basis von Apac
 - Lässt sich ECharts nicht laden, sind `optionen` kein gültiges JSON oder ist die `art` unbekannt → Zustand Fehler mit Standardmeldung, Ursache in der Konsole, die Datentabelle bleibt erreichbar.
 
 ### Farben
-- Aus CSS-Variablen am Element: `--kit-chart-1` bis `--kit-chart-6`, `--kit-chart-text`, `--kit-chart-achse`, `--kit-chart-raster`, `--kit-chart-flaeche`. Die Themes setzen sie aus den Design-Tokens; Quelltext der Komponente ohne Farbwerte.
+- Aus CSS-Variablen am Element: `--kit-chart-1` bis `--kit-chart-6`, `--kit-chart-text`, `--kit-chart-achse`, `--kit-chart-raster`, `--kit-chart-flaeche`. Die Themes setzen sie aus den Design-Tokens; Quelltext der Komponente ohne Farbwerte. `flaeche` ist der Grund des Tooltips und der Trennlinien zwischen Balken bzw. Kreisteilen, `text` muss darauf lesbar sein (4,5:1).
 - `tailwind-dunkel.css` setzt eigene Werte für dunklen Grund; hell bleibende Flächen ([Theme dunkel](theme-dunkel.md)) behalten die hellen. Wechselt der Modus bei offener Seite, zeichnet das Diagramm neu.
 - Reihen einer Linie unterscheiden sich zusätzlich durch das Symbol, nicht nur durch die Farbe.
 

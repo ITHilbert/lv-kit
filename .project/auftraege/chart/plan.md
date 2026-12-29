@@ -1,6 +1,6 @@
 # Plan chart (#5652)
 
-Stand: Spec geschrieben, als Nächstes test-writer.
+Stand: 68 Tests rot (Komponente fehlt), als Nächstes coder-senior.
 Branch `task/chart` (Paket-Repo laravel-kit), Spec `.project/specs/features/chart.md`, Zielversion 1.22.0.
 
 Gehört in ein Paket für alle? 27 nutzende Apps. a) Allgemeine Komponente, Auftrag Joerg für das Kit, kein App-Bezug. b) Kein bestehendes Verhalten ändert sich: eigener Einstieg `vue3/chart.ts`, `echarts` optional, Themes nur um `kit-chart`-Regeln ergänzt. c) Freiwillig einzubinden. → für alle, Minor.
