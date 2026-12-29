@@ -73,10 +73,10 @@ export function baueThema(f: KitChartFarben): Record<string, unknown> {
     // Trennlinie je Balken 1 px, zwischen zwei Balken also 2 px.
     bar: { barGap: 0, barMaxWidth: 48, itemStyle: { borderRadius: [4, 4, 0, 0], borderWidth: 1, ...rand } },
     pie: {
-      radius: '50%', // Bei 360 px bleibt daneben Platz für die Beschriftungen.
+      radius: '42%', // Bei 360 px Seitenbreite bleibt daneben Platz für Wörter wie „Empfehlung“.
       itemStyle: { borderWidth: 2, ...rand },
       label: { ...schrift, formatter: (teil: { name: string }) => umbrich(teil.name), lineHeight: 16, overflow: 'break', bleedMargin: 0, distanceToLabelLine: 4 },
-      labelLine: { length: 8, length2: 4 },
+      labelLine: { length: 4, length2: 4 },
     },
   }
 }

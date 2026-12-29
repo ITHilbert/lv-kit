@@ -26,6 +26,14 @@ describe('Zeichnen', () => {
     expect(option().series.map((s: { type: string }) => s.type)).toEqual(art === 'linie' ? ['line', 'line'] : ['bar', 'bar'])
   })
 
+  // chart AK7 (264 px: Platz im Inhalt einer 360 px breiten Seite)
+  test('AK7 kreis trennt bei wenig Breite kein kurzes Wort', async () => {
+    stelleUmgebung({ breite: 264 })
+    const beschriftungen = ['Suche', 'Anzeigen', 'Empfehlung', 'Newsletter']
+    await montiereChart({ art: 'kreis', beschriftungen, reihen: [{ name: 'Anteil', werte: [48.5, 26, 17.5, 8] }] })
+    await gezeichnet(...beschriftungen)
+  })
+
   // chart AK1
   test('AK1 kreis zeigt die Beschriftungen der ersten Reihe', async () => {
     await montiereChart({ art: 'kreis', ...EINE_REIHE })
