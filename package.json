@@ -29,6 +29,7 @@
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.4",
     "bootstrap": "~5.2",
+    "echarts": "^6.1.0",
     "happy-dom": "^21.0.4",
     "reka-ui": "~2.11",
     "sass": "^1.108.2",
