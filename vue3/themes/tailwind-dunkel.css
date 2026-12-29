@@ -38,7 +38,7 @@
       border-color: var(--kit-dunkel-knopf);
     }
 
-    [class^="kit-"][class*="__error"]:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+    :is([class^="kit-"][class*="__error"], .kit-chart__fehler):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
       color: var(--kit-dunkel-fehler);
     }
 
@@ -71,7 +71,7 @@
     }
 
     /* Mit :focus-visible wie in tailwind.css, sonst gewinnt dort die blaue Ringfarbe. */
-    :is(.kit-button, .kit-dialog__trigger, .kit-tabs__tab):focus-visible:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+    :is(.kit-button, .kit-dialog__trigger, .kit-tabs__tab, .kit-chart__daten-knopf):focus-visible:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
       --tw-ring-color: var(--kit-dunkel-text);
       --tw-ring-offset-color: var(--kit-dunkel-grund);
     }
@@ -79,6 +79,20 @@
     /* Felder sind weiß: Cyan statt Weiß, damit sich der Ring auch vom Feld abhebt. Pseudoklassen wie in tailwind.css. */
     :is([class^="kit-"][class*="__input"]:focus, :is(.kit-combobox__trigger, .kit-input-token__toggle, .kit-input-token__copy):focus-visible):not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
       --tw-ring-color: var(--kit-dunkel-knopf);
+    }
+
+    /* Diagramm: hellere Farbreihen (mindestens 3:1 auf Navy); das Raster bleibt absichtlich leise. */
+    .kit-chart:not(:where(.kit-card *, .kit-dialog__content *, .kit-accordion__item *, .bg-white:not([class*="dark:bg-"]) *, [data-kit-hell] *)) {
+      --kit-chart-1: var(--ith-cyan);
+      --kit-chart-2: #d0852a;
+      --kit-chart-3: #8f8ff0;
+      --kit-chart-4: #35a86b;
+      --kit-chart-5: var(--ith-mist);
+      --kit-chart-6: #e0708a;
+      --kit-chart-text: var(--kit-dunkel-text);
+      --kit-chart-achse: var(--kit-dunkel-nebentext);
+      --kit-chart-raster: #2b5579;
+      --kit-chart-flaeche: var(--kit-dunkel-grund);
     }
   }
 }

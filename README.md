@@ -476,6 +476,7 @@ Beschriftungen, Fehlermeldungen, Breadcrumb, Reiter und Hauptknöpfe sind dann a
 | Paket | Art | Version | Wofür |
 |---|---|---|---|
 | `reka-ui` | peerDependency, devDependency | `~2.11` | Verhalten von Dialog, Tabs und Accordion (`vue3/`). Das Projekt installiert es selbst (Einbinden, Schritt 1). |
+| `echarts` | optionale peerDependency, devDependency | `^6.1` | Zeichnet `kit-chart` (`vue3/chart.ts`). Nur Projekte mit Diagrammen installieren es (Abschnitt „Diagramm `kit-chart`“). |
 | `vue` | peerDependency, devDependency | `^3.5` | Laufzeit der Vue-3-Komponenten und der Inseln (`mountInseln`). |
 | `vitest`, `@vue/test-utils`, `happy-dom`, `@vitejs/plugin-vue`, `typescript` | devDependency | siehe `package.json` | Nur für die Entwicklung des Kits: Tests unter `tests/vue3/` über `npm run test:js` (Umgebung happy-dom). Projekte, die das Kit nutzen, brauchen sie nicht. |
 
@@ -621,6 +622,124 @@ Kontextmenü (Rechtsklick; `.kit-explorer-menue` mit `role="menu"`): Standardein
 **Die Komponenten ändern keine Daten und rufen keinen Server auf.** Die Anwendung führt jede Aktion selbst aus, prüft dabei die Rechte (Policy) und lässt das Löschen bestätigen (eingebaut mit `loeschenBestaetigen`, sonst selbst, z. B. mit `kit-dialog`); danach gibt sie den neuen Baum per Prop zurück. Auswahl und aufgeklappte Ordner bleiben erhalten, soweit ihre ids noch existieren.
 
 Klassen: `kit-tree-view` (`__eintrag` mit `role="treeitem"`, `__pfeil`, `__symbol`, `__name`, `__anzahl`, `__wurzel`), `kit-ordner-ansicht` (`--kacheln`, `__kopf`, `__spalte`, `__liste`, `__eintrag`, `__symbol`, `__bild`, `__name`, `__anzahl`, `__geaendert`, `__art`, `__leer`), `kit-explorer` (`__baum`, `__inhalt`, `__umbenennen`, `__menue-knopf`), `kit-explorer-menue` (`__eintrag`), `kit-explorer-loeschen` (`__text`, `__knoepfe`, `__abbrechen`, `__loeschen`). Zustände: `is-active` (ausgewählt), `is-open` (aufgeklappt), `is-cut` (ausgeschnitten), `is-drop` (Ziel beim Ziehen), `disabled` (gesperrter Menüeintrag). Symbole sind inline-SVG.
+
+### Diagramm `kit-chart`
+
+Linie, Balken und Kreis auf Basis von [Apache ECharts](https://echarts.apache.org), mit Marken-Farben, deutschen Formaten und den Daten als Tabelle für Screenreader. Das Diagramm hat einen eigenen Einstieg `vue3/chart.ts`; `vue3/index.ts` enthält es nicht, Projekte ohne Diagramme brauchen `echarts` also nicht.
+
+#### Diagramm einbinden
+
+1. `npm install echarts` (ab 6.1).
+2. `vue3/kit.css` und ein Theme einbinden wie oben unter „Einbinden“.
+3. Als Insel im Blade oder über das Plugin:
+
+```js
+import { mountInseln } from '../../vendor/ithilbert/laravel-kit/js/mount-inseln.js'
+import { kitKomponenten } from '../../vendor/ithilbert/laravel-kit/vue3/index'
+import { kitChartKomponenten } from '../../vendor/ithilbert/laravel-kit/vue3/chart'
+
+mountInseln({ ...kitKomponenten, ...kitChartKomponenten })
+```
+
+```blade
+@php
+    $diagramm = [
+        'art' => 'balken',
+        'titel' => 'Umsatz 2026',
+        'beschriftungen' => ['2026-10', '2026-11', '2026-12'],
+        'beschriftungFormat' => 'monat',
+        'format' => 'euro',
+        'reihen' => [
+            ['name' => 'Umsatz', 'werte' => [12500.5, 13800, 9900]],
+            ['name' => 'Kosten', 'werte' => [8000, 8250.75, null]],
+        ],
+    ];
+@endphp
+<div data-vue="kit-chart" data-props="{{ json_encode($diagramm) }}"></div>
+```
+
+`werte` sind Zahlen, keine Texte: Decimal-Felder kommen aus Eloquent als Text und brauchen `(float)`, sonst gelten sie als „kein Wert“.
+
+```js
+import { KitVue3Chart } from '../../vendor/ithilbert/laravel-kit/vue3/chart'
+
+app.use(KitVue3Chart)
+```
+
+```vue
+<kit-chart art="linie" :beschriftungen="tage" beschriftung-format="datum" :reihen="reihen" :laedt="laedt" :fehler="meldung" />
+```
+
+#### Props des Diagramms
+
+| Prop | Typ, Standard | Bedeutung |
+|---|---|---|
+| `art` | Text, `linie` | `linie`, `balken`, `kreis` oder eine selbst registrierte Art |
+| `beschriftungen` | Liste aus Text oder Zahl, leer | Text je Punkt, Balken oder Kreisteil |
+| `reihen` | `{ name, werte }[]`, leer | Datenreihen; `null` in `werte` = kein Wert. Der Kreis zeigt nur die erste Reihe. |
+| `titel` | Text | sichtbare Überschrift |
+| `beschreibung` | Text | Beschreibung für Screenreader; ohne sie aus Titel, Art und Reihen |
+| `format` | `zahl` (Standard), `prozent`, `euro` | Format der Werte in Achse, Tooltip und Tabelle. `prozent`: 12,5 ergibt „12,5 %“. |
+| `nachkommastellen` | Zahl | feste Nachkommastellen; ohne: Euro 2, sonst bis 2 |
+| `beschriftungFormat` | `text` (Standard), `datum`, `monat` | `datum`: `2026-12-29` → „29.12.2026“; `monat`: `2026-12-29` oder `2026-12` → „Dez. 2026“. Anderes bleibt stehen. |
+| `optionen` | Objekt oder JSON-Text | [ECharts-Optionen](https://echarts.apache.org/en/option.html), ergänzen und überschreiben die des Kits. Nur aus eigener Quelle, nie aus Eingaben von Nutzern. |
+| `hoehe` | Zahl, 320 | Höhe der Zeichenfläche in px |
+| `laedt` | Boolean | zeigt „Diagramm wird geladen …“ |
+| `fehler` | Text oder Boolean | zeigt den Fehler; ein Text ersetzt die Standardmeldung |
+| `leerText` | Text, „Keine Daten vorhanden.“ | Text ohne Daten |
+
+Es ist immer nur ein Zustand sichtbar, der erste zutreffende: Fehler (`.kit-chart__fehler`), lädt (`.kit-chart__laden`), keine Daten (`.kit-chart__leer`), Diagramm (`.kit-chart__flaeche`). „Keine Daten“ heißt: kein einziger Zahlenwert, beim Kreis auch Summe 0. Lässt sich ECharts nicht laden, ist `optionen` kein gültiges JSON oder die `art` unbekannt, steht die Ursache in der Konsole und die Datentabelle bleibt erreichbar.
+
+#### Eigene Arten und weitere ECharts-Teile
+
+`registriereDiagrammart(schluessel, art)` ergänzt eine Art. `teile` lädt, was sie von ECharts braucht; Tooltip, Legende, Farben und Formate bringt das Kit mit. Die benötigten Teile gehören in ein eigenes Modul mit benannten Importen, sonst landen alle Diagrammarten im Build:
+
+```js
+// diagramm-streuung.js
+import { ScatterChart } from 'echarts/charts'
+export default [ScatterChart]
+```
+
+```js
+import { registriereDiagrammart } from '../../vendor/ithilbert/laravel-kit/vue3/chart'
+
+registriereDiagrammart('streuung', {
+  name: 'Streudiagramm',
+  teile: async () => (await import('./diagramm-streuung.js')).default,
+  optionen: ({ beschriftungen, reihen, formatiere }) => ({
+    xAxis: { type: 'category', data: beschriftungen },
+    yAxis: { type: 'value', axisLabel: { formatter: (wert) => formatiere(wert) } },
+    series: reihen.map((reihe) => ({ type: 'scatter', name: reihe.name, data: reihe.werte })),
+  }),
+})
+```
+
+Mit `teileEinesGanzen: true` bekommt die Art wie der Kreis nur die erste Reihe, und Summe 0 gilt als „keine Daten“.
+
+Brauchen `optionen` einen Teil, der nicht eingebunden ist (z. B. `markLine`, `dataZoom`), meldet ihn die App mit `use()` aus `echarts/core` an, bevor das Diagramm zeichnet:
+
+```js
+import { use } from 'echarts/core'
+import { MarkLineComponent } from 'echarts/components'
+
+use([MarkLineComponent])
+```
+
+Dieser Import lädt den Kern von ECharts sofort mit; er gehört daher nur auf Seiten mit Diagrammen.
+
+#### Farben des Diagramms
+
+Die Themes setzen `--kit-chart-1` bis `--kit-chart-6` (Reihen), `--kit-chart-text`, `--kit-chart-achse`, `--kit-chart-raster` und `--kit-chart-flaeche` (Grund des Tooltips, Trennlinien) an `.kit-chart`. Eine App überschreibt sie dort mit Hex-Werten oder `var()` darauf; `color-mix()` und `oklch()` kann ECharts nicht lesen. `tailwind-dunkel.css` bringt eigene Werte für den dunklen Grund mit. Wechselt der Modus bei offener Seite (System, Klasse oder Attribut an `<html>`), zeichnet das Diagramm neu.
+
+#### Datenschutz und Lizenzen des Diagramms
+
+ECharts kommt aus dem Build der App und wird erst nachgeladen, wenn ein Diagramm mit Daten sichtbar ist. Es gibt kein CDN und keinen Abruf fremder Server.
+
+| Paket | Lizenz |
+|---|---|
+| `echarts` | Apache-2.0 (Lizenztext und `NOTICE` liegen im Paket) |
+| `zrender` | BSD-3-Clause |
+| `tslib` | 0BSD |
 
 ### Hinweise
 

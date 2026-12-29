@@ -221,3 +221,19 @@
   position: fixed;
   z-index: 1060;
 }
+
+/* Diagramm: Die Höhe setzt die Komponente. Die Breite kommt nur vom umgebenden Kasten, nicht vom gezeichneten Bild;
+ * sonst hielte das alte Bild einen Flex- oder Grid-Kasten beim Verkleinern offen. */
+.kit-chart {
+  min-width: 0;
+  margin: 0;
+}
+
+.kit-chart__flaeche {
+  contain: inline-size;
+  overflow: hidden;
+}
+
+.kit-chart__tabelle {
+  overflow-x: auto;
+}

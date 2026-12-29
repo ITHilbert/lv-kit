@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.22.0 – 2026-12-29
+### Vue-3-Kern
+- Neu: Diagramm `kit-chart` (Linie, Balken, Kreis, eigene Arten über `registriereDiagrammart`) auf Basis von Apache ECharts, mit Marken-Farben, deutschen Formaten, Zuständen und den Daten als Tabelle. Eigener Einstieg `vue3/chart.ts`; wer ihn nutzt, installiert `echarts` (`^6.1`, optionale peerDependency) selbst. Ohne den Einstieg ändert sich nichts (#5652).
+- Themes: Regeln und Farbvariablen `--kit-chart-*` in `tailwind.css`, `bootstrap5.scss` und `tailwind-dunkel.css` (#5652).
+
 ## 1.21.3 – 2026-12-26
 ### Vue-3-Kern
 - Behoben: `vue3/themes/tailwind-dunkel.css` zeigt den Fokusring an Eingabefeldern und an den Knöpfen am Feld (Combobox, Token-Eingabe) auf Navy jetzt in Cyan; vorher war er kaum zu erkennen (1,22:1). In hellen Flächen und im hellen Modus ändert sich nichts (#5411).
