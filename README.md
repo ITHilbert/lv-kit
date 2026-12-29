@@ -658,7 +658,7 @@ mountInseln({ ...kitKomponenten, ...kitChartKomponenten })
 <div data-vue="kit-chart" data-props="{{ json_encode($diagramm) }}"></div>
 ```
 
-`werte` sind Zahlen, keine Texte: Decimal-Felder kommen aus Eloquent als Text und brauchen `(float)`, sonst gelten sie als „kein Wert“.
+`werte` sind Zahlen. Decimal-Felder, die Eloquent als Text liefert (`"1234.50"`), gelten ebenfalls als Zahl; anderer Text, auch `1.234,50`, ist „kein Wert“.
 
 ```js
 import { KitVue3Chart } from '../../vendor/ithilbert/laravel-kit/vue3/chart'

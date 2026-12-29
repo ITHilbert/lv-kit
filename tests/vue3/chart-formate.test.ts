@@ -36,6 +36,15 @@ describe('Werte', () => {
     expect(werteDerTabelle()).toEqual(erwartet)
   })
 
+  // chart AK4 (Laravel liefert Decimal-Felder als Text)
+  test('AK4 Zahlen als Text gelten als Zahl, anderer Text als kein Wert', async () => {
+    const werte = ['1234.50', '-3', '0.00', '', ' ', '1.234,50', '0x10', '1e3', 'abc', 7] as unknown as number[]
+    await mitWerten(werte, { format: 'euro' })
+    await gezeichnet('P0')
+    expect(werteDerTabelle()).toEqual(['1.234,50 €', '-3,00 €', '0,00 €', '–', '–', '–', '–', '–', '–', '7,00 €'])
+    await tooltip(0, '1.234,50 €')
+  })
+
   // chart AK4
   test.each([['euro', 0, '1.235 €'], ['euro', 1, '1.234,6 €'], ['zahl', 3, '1.234,560'], ['prozent', 1, '1.234,6 %']])(
     'AK4 %s mit %d Nachkommastellen: %s', async (format, nachkommastellen, erwartet) => {

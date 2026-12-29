@@ -15,7 +15,7 @@ Eine Diagramm-Komponente für alle Apps: Linie, Balken, Kreis auf Basis von Apac
 |---|---|---|
 | `art` | Text, `linie` | `linie`, `balken`, `kreis` oder eine registrierte Art |
 | `beschriftungen` | `(string \| number)[]`, leer | Text je Punkt, Balken oder Kreisteil |
-| `reihen` | `{ name: string, werte: (number \| null)[] }[]`, leer | Datenreihen; der Kreis zeigt die erste. `null` = kein Wert |
+| `reihen` | `{ name: string, werte: (number \| string \| null)[] }[]`, leer | Datenreihen; der Kreis zeigt die erste. `null` = kein Wert. Text wie `"1234.50"` (Decimal-Felder aus Laravel) gilt als Zahl, anderer Text als kein Wert |
 | `titel` | Text | sichtbare Überschrift |
 | `beschreibung` | Text | Textbeschreibung für Screenreader; fehlt sie, entsteht sie aus Titel, Art und Reihen |
 | `format` | `zahl` (Standard), `prozent`, `euro` | Format der Werte in Achse, Tooltip, Tabelle |

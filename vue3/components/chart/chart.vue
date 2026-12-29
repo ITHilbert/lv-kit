@@ -4,7 +4,7 @@
 // JSON-Text), hoehe (px), laedt, fehler, leerText.
 import { computed, ref, watch } from 'vue'
 import { diagrammart } from './arten'
-import { formatiereBeschriftung, istZahl, wertFormatierer, type KitChartBeschriftungFormat, type KitChartFormat } from './formate'
+import { formatiereBeschriftung, istZahl, leseWert, wertFormatierer, type KitChartBeschriftungFormat, type KitChartFormat } from './formate'
 import type { KitChartReihe, KitDiagrammEingabe } from './modell'
 import { leseOptionen } from './optionen'
 import { useZeichner, type Zeichnung } from './zeichner'
@@ -50,7 +50,7 @@ const eingabe = computed<KitDiagrammEingabe>(() => {
   const stellen = Array.from({ length: anzahl }, (_, i) => i)
   return {
     beschriftungen: stellen.map((i) => formatiereBeschriftung(props.beschriftungen[i] ?? '', props.beschriftungFormat)),
-    reihen: reihen.map((reihe) => ({ name: reihe.name, werte: stellen.map((i) => (istZahl(reihe.werte[i]) ? reihe.werte[i] : null)) })),
+    reihen: reihen.map((reihe) => ({ name: reihe.name, werte: stellen.map((i) => leseWert(reihe.werte[i])) })),
     formatiere: wertFormatierer(props.format, props.nachkommastellen),
   }
 })

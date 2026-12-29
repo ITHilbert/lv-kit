@@ -1,13 +1,14 @@
 // Typen von kit-chart. Nur Typ-Importe aus echarts, damit das Laden beim Zeichner bleibt.
 import type { EChartsCoreOption, use } from 'echarts/core'
 
-export type KitChartReihe = { name: string; werte: (number | null)[] }
+/** Reihe, wie die App sie übergibt; Zahlen dürfen Text sein („1234.50“). */
+export type KitChartReihe = { name: string; werte: (number | string | null)[] }
 
 /** Was eine Diagrammart bekommt: fertige Texte und bereinigte Werte. */
 export type KitDiagrammEingabe = {
   /** Beschriftungen im gewählten Format, eine je Wert. */
   beschriftungen: string[]
-  reihen: KitChartReihe[]
+  reihen: { name: string; werte: (number | null)[] }[]
   /** Wert im gewählten Format, z. B. `1.234,50 €`; kein Wert ergibt „–“. */
   formatiere: (wert: unknown) => string
 }

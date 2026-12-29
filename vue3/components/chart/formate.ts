@@ -6,6 +6,12 @@ export const KEIN_WERT = '–'
 
 export const istZahl = (wert: unknown): wert is number => typeof wert === 'number' && Number.isFinite(wert)
 
+/** Wert einer Reihe als Zahl. Text wie „1234.50“ zählt mit, weil Laravel Decimal-Felder als Text liefert; sonst kein Wert. */
+export function leseWert(roh: unknown): number | null {
+  const wert = typeof roh === 'string' && /^-?\d+(\.\d+)?$/.test(roh) ? Number(roh) : roh
+  return istZahl(wert) ? wert : null
+}
+
 /** Formatierer für Achse, Tooltip und Tabelle. `prozent`: 12,5 ergibt „12,5 %“, nicht 1.250 %. */
 export function wertFormatierer(format: KitChartFormat, nachkommastellen?: number): (wert: unknown) => string {
   const fest = istZahl(nachkommastellen) ? Math.min(20, Math.max(0, Math.trunc(nachkommastellen))) : undefined
