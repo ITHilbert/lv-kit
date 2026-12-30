@@ -688,6 +688,8 @@ app.use(KitVue3Chart)
 | `fehler` | Text oder Boolean | zeigt den Fehler; ein Text ersetzt die Standardmeldung |
 | `leerText` | Text, „Keine Daten vorhanden.“ | Text ohne Daten |
 
+**Lange Beschriftungen:** Reicht der Platz an der Achse nicht, fallen Beschriftungen aus, nie die letzte (abschalten: `optionen: { xAxis: { axisLabel: { showMaxLabel: false } } }`). Umbrochen wird nach 14 Zeichen an Leerzeichen und Bindestrichen; ein geschütztes Leerzeichen (U+00A0, U+202F) hält zusammen, z. B. „(bis 29.12.)“, solange der Teil in eine Zeile passt.
+
 Es ist immer nur ein Zustand sichtbar, der erste zutreffende: Fehler (`.kit-chart__fehler`), lädt (`.kit-chart__laden`), keine Daten (`.kit-chart__leer`), Diagramm (`.kit-chart__flaeche`). „Keine Daten“ heißt: kein einziger Zahlenwert, beim Kreis auch Summe 0. Lässt sich ECharts nicht laden, ist `optionen` kein gültiges JSON oder die `art` unbekannt, steht die Ursache in der Konsole und die Datentabelle bleibt erreichbar.
 
 #### Eigene Arten und weitere ECharts-Teile

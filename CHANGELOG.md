@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.22.1 – 2026-12-30
+### Vue-3-Kern
+- Behoben: `kit-chart` blendet bei wenig Platz die letzte Beschriftung der Kategorienachse nicht mehr aus, eher ihre Nachbarn. Abschalten über `optionen`: `xAxis.axisLabel.showMaxLabel: false` (#5664).
+- Behoben: `kit-chart` bricht Beschriftungen nicht mehr an geschützten Leerzeichen um, solange der Teil in eine Zeile passt (#5664).
+
 ## 1.22.0 – 2026-12-29
 ### Vue-3-Kern
 - Neu: Diagramm `kit-chart` (Linie, Balken, Kreis, eigene Arten über `registriereDiagrammart`) auf Basis von Apache ECharts, mit Marken-Farben, deutschen Formaten, Zuständen und den Daten als Tabelle. Eigener Einstieg `vue3/chart.ts`; wer ihn nutzt, installiert `echarts` (`^6.1`, optionale peerDependency) selbst. Ohne den Einstieg ändert sich nichts (#5652).

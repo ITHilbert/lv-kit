@@ -24,11 +24,13 @@ export function leseFarben(flaeche: HTMLElement): KitChartFarben {
 }
 
 const ZEILE_ZEICHEN = 14
+// Erst der ganze Teil samt geschützter Leerzeichen; passt er nicht in eine Zeile, das einzelne Wort.
+const TEILE = /[^\s-](?:[^\s-]|[\u00a0\u202f]){0,13}(?![^\s-]|[\u00a0\u202f])-?|[^\s-]{1,14}-?|-/g
 
 /** Bricht lange Beschriftungen an Leerzeichen und Bindestrichen um, Wörter nur, wenn sie allein zu lang sind; ECharts trennt überall. */
 export function umbrich(text: string): string {
   const zeilen = ['']
-  for (const wort of text.match(/[^\s-]{1,14}-?|-/g) ?? []) {
+  for (const wort of text.match(TEILE) ?? []) {
     const letzte = zeilen[zeilen.length - 1]
     const verbunden = letzte + (letzte === '' || letzte.endsWith('-') ? '' : ' ') + wort
     if (letzte === '' || verbunden.length <= ZEILE_ZEICHEN) zeilen[zeilen.length - 1] = verbunden
@@ -52,7 +54,8 @@ export function baueThema(f: KitChartFarben): Record<string, unknown> {
     ...(f.reihen.length ? { color: f.reihen } : {}),
     backgroundColor: 'transparent',
     textStyle: schrift,
-    categoryAxis: { ...achse, axisLabel: { ...achse.axisLabel, formatter: umbrich, lineHeight: 16 } },
+    // Die letzte Beschriftung bleibt auch bei wenig Platz: Der jüngste Zeitraum trägt oft einen Zusatz.
+    categoryAxis: { ...achse, axisLabel: { ...achse.axisLabel, formatter: umbrich, lineHeight: 16, showMaxLabel: true } },
     valueAxis: achse,
     timeAxis: achse,
     logAxis: achse,

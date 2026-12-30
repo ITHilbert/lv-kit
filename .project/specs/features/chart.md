@@ -31,6 +31,10 @@ Eine Diagramm-Komponente für alle Apps: Linie, Balken, Kreis auf Basis von Apac
 - Reine Datumsangaben (`JJJJ-MM-TT`, `JJJJ-MM`) gelten als Kalendertag ohne Zeitzone. Was kein Datum ist, bleibt unverändert stehen.
 - `optionen` kommen vom eigenen Server und gelten als vertrauenswürdig. Der Tooltip zeichnet Text statt HTML, damit Namen aus Daten kein Markup einschleusen.
 
+### Beschriftungen
+- Reicht der Platz an der Kategorienachse nicht, fallen Beschriftungen aus, nie die letzte, weil gerade der jüngste Zeitraum oft einen Zusatz trägt („bis 29.12.“). Abschalten über `optionen`: `xAxis.axisLabel.showMaxLabel: false`.
+- Lange Beschriftungen brechen nach 14 Zeichen an Leerzeichen und Bindestrichen um. Geschützte Leerzeichen (U+00A0, U+202F) halten zusammen, solange der Teil in eine Zeile passt.
+
 ### Zustände
 - Es gilt der erste zutreffende: Fehler, lädt, keine Daten, Diagramm. Es ist immer nur einer sichtbar.
 - „Keine Daten“: keine Reihe oder kein einziger Zahlenwert; beim Kreis auch, wenn die Summe 0 ist.
@@ -62,3 +66,5 @@ Zwei Werteachsen, Karten, Export als Bild, Vue-2- und Blade-Fassung.
 - **AK11** Gegeben `<div data-vue="kit-chart" data-props='…'>` und `mountInseln({ ...kitKomponenten, ...kitChartKomponenten })`, dann erscheint das Diagramm; mit `app.use(KitVue3Chart)` geht `<kit-chart>`.
 - **AK12** Gegeben beide Themes und die dunkle Datei, dann übersetzen sie und haben Regeln für alle Teile und Variablen; Grafikfarben im dunklen Modus haben mindestens 3:1, Text mindestens 4,5:1 auf Navy.
 - **AK13** Gegeben die README, dann stehen dort Einbinden (`npm install echarts`), Props, eigene Arten, weitere ECharts-Teile und die Lizenzen der Fremd-Software.
+- **AK14** Gegeben 13 Monate und eine lange letzte Beschriftung, wenn der Platz nicht für alle reicht, dann ist die letzte sichtbar und überdeckt keine andere; `optionen` können das abschalten.
+- **AK15** Gegeben eine Beschriftung mit geschütztem Leerzeichen, dann bleibt der verbundene Teil bis 14 Zeichen in einer Zeile, an Achse und Kreis; ist er länger, bricht er am geschützten Leerzeichen um.
